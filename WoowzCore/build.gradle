@@ -1,9 +1,10 @@
 plugins {
     id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
 }
 
-group = 'org.example'
-version = '1.0-SNAPSHOT'
+group = 'io.github.woowz11'
+version = '?'
 
 repositories {
     mavenCentral()
@@ -12,4 +13,35 @@ repositories {
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.0')
     testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    /* WoowzEngine */
+    implementation files('W:/Other/WoowzEngine/WoowzEngine/build/libs/WoowzEngine.jar')
 }
+
+task Compile(type: com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar){
+    group       = 'woowzcore'
+    description = 'Компилирует .jar файл с WoowzCore'
+
+    archiveBaseName  .set("WoowzCore")
+    archiveClassifier.set("")
+    archiveVersion   .set("")
+
+    from(sourceSets.main.output)
+
+    configurations = [project.configurations.runtimeClasspath]
+
+    exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
+
+    manifest {
+        attributes(
+                'Built-By': System.getProperty("user.name"),
+                'Build-Date': new Date().format("yyyy-MM-dd"),
+                'Created-By': "Gradle ${gradle.gradleVersion} & WoowzEngine",
+                'Implementation-Title': 'WoowzCore',
+                'Implementation-Version': project.version,
+                'Implementation-Vendor': 'Woowz11'
+        )
+    }
+}
+
+build.dependsOn(Compile)
