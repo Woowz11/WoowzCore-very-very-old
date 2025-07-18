@@ -23,6 +23,7 @@ public class Start {
 
             WE.Install.CreateWindow(Config.CreateWindow()
                     .SetTransparentBuffer(true)
+                    .SetDevMode(true)
                     .SetTitle("WoowzCore")
             );
 
