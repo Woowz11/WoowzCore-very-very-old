@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'io.github.woowz11'
-version = '-1'
+version = '01'
 
 repositories {
     mavenLocal()
