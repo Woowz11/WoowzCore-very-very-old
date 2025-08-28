@@ -7,9 +7,7 @@ import woowzengine.api.WE;
 public class Start {
     public static void main(String[] Args){
         try{
-            Version.AddOneToVersion();
-
-            WE.Install.Start(Config.Start()
+            WE.Install.Awake(Config.Awake()
                     .SetName  ("WoowzCore")
                     .SetID    ("WoowzCore")
                     .SetAuthor("Woowz11"  )
@@ -18,11 +16,17 @@ public class Start {
                     )
             );
 
+            Version.AddOneToVersion();
+
+            WE.Install.Start(Config.Start()
+                   .SetVersion(String.valueOf(Version.Version))
+            );
+
             Level.RegisterLevels();
 
             WE.Install.CreateWindow(Config.Window()
                     .SetTransparentBuffer(true)
-                    .SetTitle(".o0}{=- WoowzCore -=}{0o.")
+                    .SetTitle("-> WoowzCore <-")
             );
 
             Level.GetLevelByID(1).SetThatScene();
