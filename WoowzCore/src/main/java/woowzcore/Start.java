@@ -2,37 +2,37 @@ package woowzcore;
 
 import woowzcore.scene.level.Level;
 import woowzengine.api.Config;
+import woowzengine.api.Enum;
 import woowzengine.api.WE;
 
 public class Start {
     public static void main(String[] Args){
         try{
             WE.Install.Awake(Config.Awake()
-                    .SetName  ("WoowzCore")
-                    .SetID    ("WoowzCore")
-                    .SetAuthor("Woowz11"  )
-                    .SetDev(Config.Dev()
-                            .SetShowAnyway()
-                    )
+                    .Name  ("WoowzCore")
+                    .ID    ("WoowzCore")
+                    .Author("Woowz11"  )
+                    .Dev(Config.Dev().ShowDevWindow(Enum.ShowDevWindow.ALWAYS))
             );
 
             Version.AddOneToVersion();
 
-            WE.Install.Start(Config.Start()
-                   .SetVersion(String.valueOf(Version.Version))
-            );
+            WE.Install.Start(Config.Start().Version(String.valueOf(Version.Version)));
 
             Level.RegisterLevels();
 
             WE.Install.CreateWindow(Config.Window()
-                    .SetTransparentBuffer(true)
-                    .SetTitle("-> WoowzCore <-")
+                    .TransparentBuffer(true)
+                    .Title(Title())
             );
 
-            Level.GetLevelByID(1).SetThatScene();
+            Level.LevelByID(1).SetThatScene();
 
             while (WE.Install.DoCycle()){
                 WE.Install.StartCycle();
+
+                WE.Window.SetTitle(Title());
+
                 WE.Install.EndCycle  ();
             }
 
@@ -40,5 +40,19 @@ public class Start {
         } catch (Exception e) {
             WE.Install.Crashed(e);
         }
+    }
+
+    public static String Title(){
+        String Result = "༺\uD835\uDD82\uD835\uDD94\uD835\uDD94\uD835\uDD9C\uD835\uDD9F\uD835\uDD6E\uD835\uDD94\uD835\uDD97\uD835\uDD8A༻";
+
+        if(WE.Scene.Get() != null){
+            Result += " " + WE.Scene.Get().Name;
+        }
+
+        Result += " (" + WE.Stats.GetFPS() + ")";
+
+        Result += " {" + Version.Version + "}";
+
+        return Result;
     }
 }

@@ -2,6 +2,6 @@
 
 Лицензия актуальна на WoowzCore до указанной даты, и после. (Если лицензия в будущем не была изменена)
 
-Лицензия: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+Лицензия: CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
 Так же ещё учитывается лицензия WoowzEngine
