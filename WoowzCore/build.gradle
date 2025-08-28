@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'io.github.woowz11'
-version = '0-'
+version = '0'
 
 repositories {
     mavenLocal()
@@ -16,7 +16,9 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter'
 
     /* WoowzEngine */
-    implementation 'io.github.woowz11:woowzengine:+'
+    implementation 'io.github.woowz11:woowzengine:73'
+    implementation 'io.github.woowz11:woowzengine:73:sources'
+    implementation 'io.github.woowz11:woowzengine:73:javadoc'
 }
 
 task Compile(type: com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar){
