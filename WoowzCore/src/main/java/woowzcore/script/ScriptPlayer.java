@@ -8,17 +8,19 @@ import woowzengine.api.WE;
 import woowzengine.api.object.core.Color;
 import woowzengine.api.object.core.math.Quaternion;
 import woowzengine.api.object.hook.HookKeyPress;
+import woowzengine.api.object.physic.Collider;
 import woowzengine.api.object.world.GameObject;
-import woowzengine.api.script.Script;
-import woowzengine.api.script.ScriptCameraMovement;
-import woowzengine.api.script.ScriptRenderModel;
-import woowzengine.api.script.ScriptTransform3D;
+import woowzengine.api.script.*;
 
 public class ScriptPlayer extends Script {
     boolean FreeCamera = false;
 
+    GameObject Player;
+    ScriptTransform3D PlayerT;
+
     GameObject Body;
     ScriptTransform3D BodyT;
+    ScriptPhysic3D BodyP;
 
     GameObject Skin;
 
@@ -27,10 +29,19 @@ public class ScriptPlayer extends Script {
     ScriptCameraMovement CM;
 
     @Override public void OnStart() {
-        Body = OwnerGO();
+        Player = OwnerGO();
 
-        BodyT = new ScriptTransform3D().Pivot(0,-1,0);
+        PlayerT = new ScriptTransform3D().Pivot(0,-0.5f,0);
+        Player.Script.Add(PlayerT);
+
+        Body = new GameObject("Тело");
+        BodyT = new ScriptTransform3D();
         Body.Script.Add(BodyT);
+        Body.Hierarchy.Parent(Player);
+
+        BodyP = new ScriptPhysic3D(new Collider(false).Box(0.75f, 1.8f, 0.75f)).AutoSizeColliders(false);
+        BodyP.DisableRotation(true);
+        Body.Script.Add(BodyP);
 
         Skin = new GameObject("Кожа", new ScriptTransform3D().Size(1,1.8f,0.4f));
         Skin.Hierarchy.Parent(Body);
@@ -42,8 +53,7 @@ public class ScriptPlayer extends Script {
         SkinRM.Model.Material().CBReflectTexture(WE.Resource.GetSolidWhiteTexture().ToLink());
         SkinRM.Model.Material().Color(new Color().RED());
 
-
-        Head = new GameObject("Голова", new ScriptTransform3D().Position(0,1.7f,0));
+        Head = new GameObject("Голова", new ScriptTransform3D().IgnoreParentTransform(true));
         Head.Hierarchy.Parent(Body);
 
         Camera = P.Camera().Hierarchy.Parent(Head);
@@ -86,5 +96,9 @@ public class ScriptPlayer extends Script {
 
     @Override public void OnUpdate(){
         BodyT.Rotation(new Quaternion().SetEuler(0, Camera.Script.Get(ScriptTransform3D.class).Rotation().GetEuler()[1], 0));
+
+        Head.Script.Get(ScriptTransform3D.class).WPosition(BodyT.WPosition().Add(0, 0.8f, 0));
+
+        if(!FreeCamera){ Camera.Script.Get(ScriptTransform3D.class).WPosition(Head.Script.Get(ScriptTransform3D.class).WPosition()); }
     }
 }

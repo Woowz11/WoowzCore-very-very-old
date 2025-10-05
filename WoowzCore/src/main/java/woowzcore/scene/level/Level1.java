@@ -5,6 +5,7 @@ import woowzengine.api.WE;
 import woowzengine.api.object.core.math.vector.Vector2i;
 import woowzengine.api.object.core.math.vector.Vector3f;
 import woowzengine.api.object.world.GameObject;
+import woowzengine.api.script.ScriptPhysic3D;
 import woowzengine.api.script.ScriptRenderModel;
 import woowzengine.api.script.ScriptTransform3D;
 
@@ -56,8 +57,9 @@ public class Level1 extends Level {
         float Size = ChunkSize - (ChunkSize / 3f);
 
         GameObject Pillar = new GameObject("Столб [" + Position.X + ", " + Position.Y + "]").AddToScene();
-        Pillar.Script.Add(new ScriptTransform3D().Pivot(new Vector3f(0,1,0)).Size(Size, 1000, Size).Position(new Vector3f(X, 0, Z)));
+        Pillar.Script.Add(new ScriptTransform3D().Pivot(new Vector3f(0,0.5f,0)).Size(Size, 1000, Size).Position(new Vector3f(X, -100, Z)));
 
         Pillar.Script.Add(new ScriptRenderModel());
+        Pillar.Script.Add(new ScriptPhysic3D().Static(true));
     }
 }

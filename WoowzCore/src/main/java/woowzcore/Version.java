@@ -16,14 +16,14 @@ public class Version {
         File VersionFile;
 
         if (!WE.Explorer.File.Has(VersionPath)) {
-            WE.Explorer.Folder.CreateFolders(VersionPath.getParent());
+            WE.Explorer.Folder.Create(VersionPath.getParent());
             VersionFile = WE.Explorer.File.CreateWithContent(VersionPath, "0");
         }else{
             VersionFile = WE.Explorer.File.FromPath(VersionPath);
         }
 
-        int RealVersion = Integer.parseInt(WE.Explorer.File.ReadFile(VersionFile)) + 1;
-        WE.Explorer.File.WriteFile(VersionFile, String.valueOf(RealVersion));
+        int RealVersion = Integer.parseInt(WE.Explorer.File.Read(VersionFile)) + 1;
+        WE.Explorer.File.Write(VersionFile, String.valueOf(RealVersion));
         Version = RealVersion;
     }
 }
